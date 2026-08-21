@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+/* Warm Kerala editorial — cream, deep green, earth, soft gold */
+
+@theme inline {
+  --color-cream: #faf6f0;
+  --color-cream-deep: #f0e8dc;
+  --color-sand: #e8ddd0;
+  --color-green: #1a4d3e;
+  --color-green-deep: #0f3329;
+  --color-green-soft: #2d6b56;
+  --color-earth: #8b6b4a;
+  --color-earth-soft: #c4a882;
+  --color-gold: #c4a35a;
+  --color-gold-soft: #d4b87a;
+  --color-coral: #c45c3a;
+  --color-ink: #1c1a17;
+  --color-ink-muted: #6b635a;
+  --color-line: #e0d6c8;
+  --color-white: #fffcf8;
+  --color-background: #faf6f0;
+  --color-foreground: #1c1a17;
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-manrope);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-gold) 40%, transparent);
+    color: var(--color-green-deep);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  }
+
+  .font-body {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .organic-blob {
+    border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%;
+  }
+
+  .organic-blob-alt {
+    border-radius: 58% 42% 45% 55% / 42% 55% 45% 58%;
+  }
+
+  .soft-shadow {
+    box-shadow: 0 18px 50px -24px rgba(28, 26, 23, 0.28);
+  }
+
+  .soft-shadow-sm {
+    box-shadow: 0 10px 30px -18px rgba(28, 26, 23, 0.22);
+  }
+
+  .grain {
+    position: relative;
+  }
+
+  .grain::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    mix-blend-mode: multiply;
+  }
+
+  .hero-kenburns {
+    animation: kenburns 24s ease-in-out infinite alternate;
+  }
+
+  .reveal {
+    animation: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .reveal-delay-1 {
+    animation-delay: 0.12s;
+  }
+
+  .reveal-delay-2 {
+    animation-delay: 0.22s;
+  }
+
+  .reveal-delay-3 {
+    animation-delay: 0.32s;
+  }
+
+  .nav-glass {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .kera-float-inner {
+    animation: kera-float-y var(--float-duration, 10s) ease-in-out var(--float-delay, 0s) infinite;
+    will-change: transform;
+  }
+
+  .kera-float-spin {
+    animation: kera-float-spin var(--spin-duration, 14s) ease-in-out var(--float-delay, 0s) infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kera-float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(var(--float-x, 6px), var(--float-y, -14px), 0);
+  }
+}
+
+@keyframes kera-float-spin {
+  0%,
+  100% {
+    transform: rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: rotate(calc(var(--float-rot, 0deg) + 5deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kenburns,
+  .reveal,
+  .reveal-delay-1,
+  .reveal-delay-2,
+  .reveal-delay-3,
+  .kera-float-inner,
+  .kera-float-spin {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
